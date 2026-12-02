@@ -820,6 +820,11 @@ class Service:
             # Exception text can contain URLs or credentials; show only its class.
             self.last_error = exc_name
             LOG.error("Call failed: %s", self.last_error, exc_info=exc)
+            if exc_name == "CallDeclined" and self.agent:
+                self.agent.spawn(self.agent.notify(
+                    "⚠️ Qo‘ng‘iroq rad etildi (CallDeclined).\n"
+                    "Iltimos, Telegram Sozlamalari -> Maxfiylik va xavfsizlik -> Qo‘ng‘iroqlar bo‘limida @Umrzoq_21 kontaktga qo‘shilganini yoki barchaga ruxsat berilganini tekshiring."
+                ))
         # Begona qo'ng'iroqlar olinmaydi, audio yozuv va xatolar egasining chatiga tashlanmaydi.
 
     async def report_contact_call(self, task, bridge):
