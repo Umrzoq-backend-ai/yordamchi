@@ -226,8 +226,12 @@ def live_config(owner=True):
         input_audio_transcription=types.AudioTranscriptionConfig(),
         output_audio_transcription=types.AudioTranscriptionConfig(),
         realtime_input_config=types.RealtimeInputConfig(automatic_activity_detection=
-            types.AutomaticActivityDetection(prefix_padding_ms=150, silence_duration_ms=600,
-                end_of_speech_sensitivity=types.EndSensitivity.END_SENSITIVITY_LOW)),
+            types.AutomaticActivityDetection(
+                prefix_padding_ms=100,
+                silence_duration_ms=350,
+                start_of_speech_sensitivity=types.StartSensitivity.START_SENSITIVITY_HIGH,
+                end_of_speech_sensitivity=types.EndSensitivity.END_SENSITIVITY_HIGH,
+            )),
         tools=[types.Tool(function_declarations=declarations)],
         context_window_compression=types.ContextWindowCompressionConfig(
             trigger_tokens=16000,
@@ -353,7 +357,7 @@ class CallBridge:
         while True:
             pcm = await self.input.get()
             chunks = [pcm]
-            while not self.input.empty() and len(chunks) < 15:
+            while not self.input.empty() and len(chunks) < 50:
                 try:
                     chunks.append(self.input.get_nowait())
                 except asyncio.QueueEmpty:
