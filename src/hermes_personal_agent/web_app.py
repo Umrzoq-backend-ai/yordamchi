@@ -182,6 +182,9 @@ def create_app(token=None, port=8787, host='127.0.0.1', task_runner=None, knowle
         if raw == '/call':
             from .voice_common import control
             res = await asyncio.to_thread(control, 'call')
+            if not res or not res.get('ok'):
+                err = res.get('error', 'Ovozli xizmat tayyor emas') if isinstance(res, dict) else 'Ovozli xizmat javob bermadi'
+                return web.json_response({'text': f'⚠️ Qo‘ng‘iroq ulanmadi: {err}. Telegram xizmati faolligini tekshiring.'})
             return web.json_response({'text': '📞 Ovozli qo‘ng‘iroq boshlanmoqda! Telegramingizga (@Zoltanma) qo‘ng‘iroq qilinmoqda...'})
         if raw == '/hangup':
             from .voice_common import control

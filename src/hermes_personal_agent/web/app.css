@@ -43,6 +43,7 @@
    ───────────────────────────────────────────────────────────── */
 :root,
 html[data-theme="dark"] {
+  color-scheme: dark;
   --theme: dark;
   --bg: #070d1a;
   --bg-subtle: #0b1325;
@@ -117,6 +118,7 @@ html[data-theme="dark"] {
    Crisp, clean, soft air-blue slate background, bright modern UI
    ───────────────────────────────────────────────────────────── */
 html[data-theme="light"] {
+  color-scheme: light;
   --theme: light;
   --bg: #f4f7fb;
   --bg-subtle: #eef2f7;
@@ -869,6 +871,111 @@ input:focus, textarea:focus, select:focus {
 input::placeholder, textarea::placeholder {
   color: var(--subtle);
 }
+
+/* Datetime, Date & Time Picker Controls (Tun & Kun) */
+input[type="datetime-local"],
+input[type="date"],
+input[type="time"] {
+  color-scheme: dark;
+  color: var(--ink) !important;
+  background-color: var(--input-bg) !important;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+html[data-theme="light"] input[type="datetime-local"],
+html[data-theme="light"] input[type="date"],
+html[data-theme="light"] input[type="time"] {
+  color-scheme: light;
+  color: var(--ink) !important;
+  background-color: var(--input-bg) !important;
+}
+
+input[type="datetime-local"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit,
+input[type="time"]::-webkit-datetime-edit {
+  color: var(--ink);
+  padding: 2px 0;
+}
+
+input[type="datetime-local"]::-webkit-datetime-edit-fields-wrapper,
+input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+input[type="time"]::-webkit-datetime-edit-fields-wrapper {
+  color: var(--ink);
+}
+
+input[type="datetime-local"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="time"]::-webkit-datetime-edit-text {
+  color: var(--muted);
+  padding: 0 2px;
+  font-weight: 400;
+}
+
+input[type="datetime-local"]::-webkit-datetime-edit-month-field,
+input[type="datetime-local"]::-webkit-datetime-edit-day-field,
+input[type="datetime-local"]::-webkit-datetime-edit-year-field,
+input[type="datetime-local"]::-webkit-datetime-edit-hour-field,
+input[type="datetime-local"]::-webkit-datetime-edit-minute-field,
+input[type="datetime-local"]::-webkit-datetime-edit-ampm-field,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field,
+input[type="time"]::-webkit-datetime-edit-hour-field,
+input[type="time"]::-webkit-datetime-edit-minute-field,
+input[type="time"]::-webkit-datetime-edit-ampm-field {
+  color: var(--ink);
+  font-weight: 600;
+  border-radius: 3px;
+  padding: 1px 2px;
+}
+
+input[type="datetime-local"]::-webkit-datetime-edit-month-field:focus,
+input[type="datetime-local"]::-webkit-datetime-edit-day-field:focus,
+input[type="datetime-local"]::-webkit-datetime-edit-year-field:focus,
+input[type="datetime-local"]::-webkit-datetime-edit-hour-field:focus,
+input[type="datetime-local"]::-webkit-datetime-edit-minute-field:focus,
+input[type="datetime-local"]::-webkit-datetime-edit-ampm-field:focus {
+  background-color: var(--primary);
+  color: #ffffff !important;
+}
+
+/* Calendar & Clock Picker Indicator Icon */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(1) brightness(1.3);
+  opacity: 0.9;
+  padding: 4px;
+  border-radius: 6px;
+  margin-left: 6px;
+  transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover,
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="light"] input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+html[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator,
+html[data-theme="light"] input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0) brightness(0.2);
+  opacity: 0.75;
+}
+
+html[data-theme="light"] input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover,
+html[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator:hover,
+html[data-theme="light"] input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.06);
+}
+
 
 label {
   display: block;

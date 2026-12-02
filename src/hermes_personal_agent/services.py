@@ -36,11 +36,20 @@ def stop():
 def supervise():
     try:
         with FileLock(str(STATE/'supervisor.lock'),timeout=0):
-            child=None;failures=0;missing=0
+            child=None;failures=0;missing=0;unready=0
             while not (STATE/'supervisor-stop').exists():
                 try:
                     status=control();missing=0
-                    if status.get('ready'):failures=0
+                    if status.get('ready'):
+                        failures=0;unready=0
+                    else:
+                        unready+=1
+                        if child is not None and child.poll() is None and unready>=8:
+                            import psutil
+                            root=psutil.Process(child.pid)
+                            for process in root.children(recursive=True):process.terminate()
+                            child.terminate();child.wait(timeout=10);child=None
+                            unready=0
                 except OSError:
                     missing+=1
                     if child is not None and child.poll() is None and missing>=6:
