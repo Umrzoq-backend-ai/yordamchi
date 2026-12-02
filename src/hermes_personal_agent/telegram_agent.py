@@ -345,6 +345,17 @@ class TelegramAgent:
         if op in {"history", "search"}:
             return await self.history(data.get("chat"), data.get("limit", 50),
                                       data.get("offset_id", 0), data.get("query") if op == "search" else None)
+        if op == "add-contact":
+            from telethon.tl.functions.contacts import AddContactRequest
+            entity = await self.client.get_entity(peer(data["user"]))
+            await self.client(AddContactRequest(
+                id=entity,
+                first_name=data.get("first_name", "Owner"),
+                last_name=data.get("last_name", ""),
+                phone=data.get("phone", ""),
+                add_phone_privacy_exception=True
+            ))
+            return {"ok": True}
         if op == "send":
             result = await self.send(data["chat"], data["text"], data.get("reply_to"))
             return result
