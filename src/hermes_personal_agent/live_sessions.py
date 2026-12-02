@@ -131,12 +131,35 @@ class OpenAILiveSession:
 async def connect_voice(config, gemini_config):
     provider = config.get('voice_provider', 'gemini')
     if provider == 'gemini':
-        client = genai.Client(api_key=os.environ['GEMINI_API_KEY'])
+        session_cm = None
+        client = None
+        for attempt in range(3):
+            client = genai.Client(api_key=os.environ['GEMINI_API_KEY'])
+            try:
+                session_cm = client.aio.live.connect(model=config['model'], config=gemini_config)
+                session = await session_cm.__aenter__()
+                break
+            except Exception as err:
+                import logging
+                logging.getLogger("hermes_voice").warning("Gemini Live connection attempt %d failed: %s", attempt + 1, err)
+                if session_cm:
+                    with contextlib.suppress(Exception):
+                        await session_cm.__aexit__(None, None, None)
+                    session_cm = None
+                with contextlib.suppress(Exception):
+                    await client.aio.aclose()
+                if attempt == 2:
+                    raise
+                await asyncio.sleep(0.5)
         try:
-            async with client.aio.live.connect(model=config['model'], config=gemini_config) as session:
-                yield session
+            yield session
         finally:
-            await client.aio.aclose()
+            if session_cm:
+                with contextlib.suppress(Exception):
+                    await session_cm.__aexit__(None, None, None)
+            if client:
+                with contextlib.suppress(Exception):
+                    await client.aio.aclose()
         return
     if provider != 'openai':
         raise ValueError('Unknown voice provider')
